@@ -1,0 +1,318 @@
+/* Paleta de colores */
+:root {
+    --lila-claro-bg: #F8F4F9; /* Fondo lila claro general */
+    --lila-seccion-bg: #FCF4FA; /* Lila más claro para el fondo de las secciones */
+    --morado-acento: #8A2BE2; /* Azul violeta para los acentos y títulos */
+    --gris-texto: #333;
+    --gris-subtitulo: #666;
+    --borde-gris: #eee;
+    --sombra-suave: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* --- Fuentes --- */
+body {
+    font-family: 'Montserrat', sans-serif; /* Fuente principal */
+    margin: 0;
+    background-color: var(--lila-claro-bg); /* Fondo lila claro del body */
+    padding: 20px;
+    color: var(--gris-texto);
+}
+
+/* --- Estructura Principal del Editor y Preview --- */
+.main-wrapper {
+    display: flex;
+    max-width: 1400px; 
+    margin: 0 auto;
+    gap: 30px;
+}
+
+.editor-panel {
+    flex: 1; 
+    padding: 20px;
+    background-color: #fff;
+    border: 1px solid var(--borde-gris);
+    border-radius: 8px;
+    height: fit-content; 
+    position: sticky; 
+    top: 20px;
+    box-shadow: var(--sombra-suave);
+}
+
+.editor-panel h2 {
+    font-size: 1.5em;
+    color: var(--morado-acento);
+    border-bottom: 2px solid var(--lila-claro-bg);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+/* --- Estilos de Formulario --- */
+fieldset {
+    border: 1px solid var(--lila-claro-bg);
+    background-color: var(--lila-seccion-bg); /* Fondo lila más claro para fieldsets */
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+legend {
+    color: var(--morado-acento);
+    font-weight: 600;
+    padding: 0 10px;
+    font-size: 1.1em;
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+    font-weight: 500;
+    color: var(--gris-texto);
+    font-size: 0.9em;
+}
+
+input[type="text"], input[type="email"], textarea {
+    width: 95%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9em;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.editor-panel button {
+    background-color: var(--morado-acento);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    font-size: 0.9em;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+    margin-top: 10px;
+}
+
+.editor-panel button:hover {
+    background-color: #6A1B9A; 
+}
+
+.remove-field-btn {
+    background-color: #dc3545;
+    margin-left: 10px;
+}
+.remove-field-btn:hover {
+    background-color: #c82333;
+}
+
+/* --- Panel de Previsualización (CV) --- */
+.preview-panel {
+    flex: 2; 
+}
+
+#cv-content {
+    width: 210mm;
+    min-height: 297mm;
+    background-color: white;
+    box-shadow: var(--sombra-suave);
+    display: flex;
+    flex-direction: row; /* Columnas lado a lado */
+    position: relative;
+    overflow: hidden; /* Para asegurar que el contenido no se desborde */
+}
+
+/* Columna Izquierda del CV */
+.cv-left-column {
+    width: 35%; /* Ancho de la columna izquierda (aprox. 1/3) */
+    background-color: var(--lila-seccion-bg); /* Fondo lila para esta columna */
+    padding: 30px 20px; /* Ajusta el padding */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.photo-container {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%; /* Foto redonda */
+    overflow: hidden;
+    margin-bottom: 25px;
+    box-shadow: 0 0 0 5px white, 0 0 0 7px var(--morado-acento); /* Borde blanco y lila */
+}
+
+#cv-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Asegura que la imagen cubra el contenedor */
+}
+
+.cv-left-column .section-box {
+    width: 100%; /* Ocupa todo el ancho disponible de la columna */
+    margin-bottom: 25px;
+    padding: 0 10px; /* Padding interno para el texto */
+    box-sizing: border-box; /* Incluye padding en el ancho */
+}
+
+/* Column Derecha del CV */
+.cv-right-column {
+    width: 65%; /* Ancho de la columna derecha (aprox. 2/3) */
+    padding: 30px; /* Ajusta el padding */
+    box-sizing: border-box;
+}
+
+/* Estilo para el nombre manuscrito y título */
+.name-title-container {
+    text-align: right;
+    margin-bottom: 40px;
+    position: relative; /* Para la línea decorativa */
+    padding-right: 20px; /* Separación del borde derecho */
+}
+
+#cv-name {
+    font-family: 'Dancing Script', cursive; /* Fuente manuscrita */
+    font-size: 3.5em; /* Tamaño grande */
+    color: var(--morado-acento);
+    margin: 0;
+    line-height: 1.1;
+    font-weight: 700;
+}
+
+#cv-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.1em;
+    color: var(--gris-texto);
+    margin-top: 5px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 5px 15px;
+    background-color: var(--lila-claro-bg);
+    display: inline-block;
+    border-radius: 5px;
+}
+
+/* Línea decorativa debajo del nombre */
+.name-title-container::after {
+    content: '';
+    position: absolute;
+    bottom: -20px; /* Ajusta la posición vertical */
+    right: 20px;
+    width: 60%; /* Ancho de la línea */
+    height: 2px;
+    background-color: var(--lila-claro-bg);
+}
+
+
+/* Estilos de Secciones Generales */
+.section-box {
+    margin-bottom: 25px;
+}
+
+.section-title {
+    font-size: 1.1em;
+    color: var(--morado-acento);
+    border-bottom: 2px solid var(--lila-claro-bg);
+    padding-bottom: 8px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    display: flex; /* Para alinear icono y texto */
+    align-items: center;
+    gap: 8px; /* Espacio entre icono y texto */
+    font-weight: 600;
+}
+
+.section-title .icon {
+    width: 20px; /* Tamaño de los iconos */
+    height: 20px;
+}
+
+/* Estilos de Contacto */
+.contact-info ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    line-height: 1.8;
+    font-size: 0.95em;
+}
+
+.contact-info li {
+    margin-bottom: 5px;
+}
+
+
+/* Estilos de Experiencia y Educación */
+.experience-item, .education-item {
+    margin-bottom: 20px;
+}
+
+.experience-item h4, .education-item h4 {
+    margin: 0 0 3px 0;
+    font-size: 1.05em;
+    color: var(--gris-texto);
+    font-weight: 600;
+}
+
+.company-period, .institution {
+    margin: 0 0 8px 0;
+    font-style: italic;
+    font-size: 0.9em;
+    color: var(--gris-subtitulo);
+}
+
+.description {
+    font-size: 0.9em;
+    line-height: 1.4;
+}
+
+.experience-item ul {
+    padding-left: 20px;
+    margin: 5px 0 0 0;
+    font-size: 0.9em;
+    line-height: 1.5;
+}
+.experience-item ul li {
+    margin-bottom: 3px;
+}
+
+
+/* --- Estilo del Botón de Descarga --- */
+#download-pdf-btn {
+    background-color: var(--morado-acento);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1.1em;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+    margin-top: 20px;
+    width: 100%;
+}
+
+#download-pdf-btn:hover {
+    background-color: #6A1B9A; 
+}
+
+/* --- Media Queries para Impresión (oculta el editor) --- */
+@media print {
+    .main-wrapper, .editor-panel, #download-pdf-btn {
+        display: none !important;
+    }
+    .preview-panel {
+        flex: none;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+    #cv-content {
+        box-shadow: none;
+        border: none;
+        width: 210mm; /* Asegura el ancho A4 */
+        min-height: 297mm; /* Asegura el alto A4 */
+    }
+}

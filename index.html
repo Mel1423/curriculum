@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creador de CV Personalizado</title>
+    <link rel="stylesheet" href="2.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+    <div class="main-wrapper">
+        
+        <div class="editor-panel">
+            <h2>🛠️ Edita tu Currículum</h2>
+            <form id="cv-form">
+                
+                <fieldset>
+                    <legend>Datos Personales</legend>
+                    <label for="input-name">Nombre Completo:</label>
+                    <input type="text" id="input-name" placeholder="Juliana Tomassi">
+
+                    <label for="input-title">Profesión / Título:</label>
+                    <input type="text" id="input-title" placeholder="Lic. en Administración">
+
+                    <label for="input-photo">URL de tu Foto:</label>
+                    <input type="text" id="input-photo" placeholder="https://ejemplo.com/tu-foto.jpg">
+                    <small>Pega aquí la URL de tu imagen (ej: de Imgur, Google Photos público).</small>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Acerca de Mí</legend>
+                    <textarea id="input-about" rows="5" placeholder="Soy una persona proactiva, organizada y responsable..."></textarea>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Contacto</legend>
+                    <label for="input-phone">Teléfono:</label>
+                    <input type="text" id="input-phone" placeholder="1234 5678">
+
+                    <label for="input-email">Correo:</label>
+                    <email id="input-email" placeholder="hola@sitioincreible.com"></email>
+
+                    <label for="input-address">Dirección:</label>
+                    <input type="text" id="input-address" placeholder="Calle Cualquiera 123">
+
+                    <label for="input-location">Ciudad / País:</label>
+                    <input type="text" id="input-location" placeholder="Cualquier Lugar">
+                </fieldset>
+
+                <fieldset>
+                    <legend>Educación</legend>
+                    <div id="education-fields">
+                        <div class="education-entry">
+                            <label>Título:</label>
+                            <input type="text" class="input-education-degree" placeholder="Lic. en Administración">
+                            <label>Institución / Año:</label>
+                            <input type="text" class="input-education-uni-year" placeholder="Universidad Fauget, 2018">
+                            <label>Descripción:</label>
+                            <input type="text" class="input-education-desc" placeholder="Graduado con honores académicos">
+                            <button type="button" class="remove-field-btn">Eliminar</button>
+                        </div>
+                    </div>
+                    <button type="button" id="add-education-btn">Añadir Educación</button>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Experiencia Laboral</legend>
+                    <div id="experience-fields">
+                        <div class="experience-entry">
+                            <label>Cargo:</label>
+                            <input type="text" class="input-experience-position" placeholder="Asistente de Gerencia">
+                            <label>Empresa / Período:</label>
+                            <input type="text" class="input-experience-company-period" placeholder="Empresa Increíble, Ago 2019 - Presente">
+                            <label>Responsabilidades (separadas por punto y coma):</label>
+                            <textarea class="input-experience-responsibilities" rows="3" placeholder="Asistencia administrativa integral a Gerencia; Seguimiento de Agenda; Revisión de idoneidad..."></textarea>
+                            <button type="button" class="remove-field-btn">Eliminar</button>
+                        </div>
+                    </div>
+                    <button type="button" id="add-experience-btn">Añadir Experiencia</button>
+                </fieldset>
+                
+                <button type="button" id="download-pdf-btn">Descargar CV en PDF</button>
+
+            </form>
+        </div>
+        
+        <div class="preview-panel">
+            <div id="cv-content">
+                <div class="cv-left-column">
+                    <div class="photo-container">
+                        <img id="cv-photo" src="descarga.jpeg" alt="Tu Foto">
+                    </div>
+                    
+                    <div class="section-box about-me">
+                        <h3 class="section-title"><img src="https://api.iconify.design/heroicons-solid/user.svg?color=%238a2be2" alt="Icono" class="icon"> ACERCA DE MÍ</h3>
+                        <p id="cv-about">Soy una persona proactiva, organizada y responsable, con buenas relaciones interpersonales. Siempre tengo la mejor disposición para la realización de mi trabajo. Busco un puesto de desafiante para aportar mi experiencia.</p>
+                    </div>
+
+                    <div class="section-box contact-info">
+                        <h3 class="section-title"><img src="https://api.iconify.design/heroicons-solid/phone.svg?color=%238a2be2" alt="Icono" class="icon"> CONTACTO</h3>
+                        <ul>
+                            <li>• Teléfono: <span id="cv-phone">1234 5678</span></li>
+                            <li>• Correo: <span id="cv-email-display">hola@sitioincreible.com</span></li>
+                            <li>• Dirección: <span id="cv-address">Calle Cualquiera 123</span></li>
+                            <li>• <span id="cv-location">Cualquier Lugar</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="section-box education">
+                        <h3 class="section-title"><img src="https://api.iconify.design/heroicons-solid/academic-cap.svg?color=%238a2be2" alt="Icono" class="icon"> EDUCACIÓN</h3>
+                        <div id="cv-education-list">
+                            <div class="education-item">
+                                <h4>Lic. en Administración</h4>
+                                <p class="institution">Universidad Fauget, 2018</p>
+                                <p class="description">Graduado con honores académicos</p>
+                            </div>
+                            <div class="education-item">
+                                <h4>Bachiller en Informática</h4>
+                                <p class="institution">Colegio Secundario Borcelle, 2012</p>
+                                <p class="description">Graduado con honores académicos</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cv-right-column">
+                    <div class="name-title-container">
+                        <h1 id="cv-name">Juliana Tomassi</h1>
+                        <h2 id="cv-title">LIC. EN ADMINISTRACIÓN</h2>
+                    </div>
+
+                    <div class="section-box experience">
+                        <h3 class="section-title"><img src="https://api.iconify.design/heroicons-solid/briefcase.svg?color=%238a2be2" alt="Icono" class="icon"> EXPERIENCIA LABORAL</h3>
+                        <div id="cv-experience-list">
+                            <div class="experience-item">
+                                <h4>Asistente de Gerencia</h4>
+                                <p class="company-period">Empresa Increíble, Ago 2019 - Presente</p>
+                                <ul>
+                                    <li>Asistencia administrativa integral a Gerencia.</li>
+                                    <li>Seguimiento de Agenda.</li>
+                                    <li>Revisión de idoneidad de documentos y control de archivo.</li>
+                                    <li>Creación de Presentaciones mensuales.</li>
+                                </ul>
+                            </div>
+                            <div class="experience-item">
+                                <h4>Asistente Administrativo</h4>
+                                <p class="company-period">Empresa Increíble, Ene 2017 - Jul 2018</p>
+                                <ul>
+                                    <li>Recepción de Clientes.</li>
+                                    <li>Manejo de Conmutador.</li>
+                                    <li>Asistencia a mesa de entradas.</li>
+                                    <li>Organización de libro de entrada y salida.</li>
+                                    <li>Mantenimiento de archivo.</li>
+                                    <li>Preparación de informes semanales.</li>
+                                </ul>
+                            </div>
+                            <div class="experience-item">
+                                <h4>Pasante Administrativo</h4>
+                                <p class="company-period">Empresa Increíble, Ene 2015 - Jul 2016</p>
+                                <ul>
+                                    <li>Recepción de Clientes.</li>
+                                    <li>Manejo de Conmutador.</li>
+                                    <li>Asistencia a mesa de entradas.</li>
+                                    <li>Organización de libro de entrada y salida.</li>
+                                    <li>Mantenimiento de archivo.</li>
+                                    <li>Preparación de informes semanales.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="3.js"></script>
+</body>
+</html>
